@@ -1,0 +1,434 @@
+/* ==========================================================================
+   HELIOS-IX // OBSIDIAN & AMBER HUD THEME SKIN
+   Portable CSS Design Tokens & HUD Component Primitives
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces (Obsidian Armor Plates) */
+  --bg-void: #050609;
+  --bg-base: #080A0F;
+  --bg-surface: #0D1017;
+  --bg-elevated: #131823;
+  --bg-glass: rgba(11, 14, 21, 0.82);
+  --bg-glass-hover: rgba(20, 25, 36, 0.92);
+
+  /* Primary Accent: Amber Instrumentation */
+  --accent-primary: #F59E0B;
+  --accent-bright: #FFC247;
+  --accent-deep: #B45309;
+  --accent-dim: rgba(245, 158, 11, 0.14);
+  --accent-glow: rgba(245, 158, 11, 0.42);
+
+  /* Secondary Telemetry Accents */
+  --telemetry-cyan: #38BDF8;
+  --telemetry-nominal: #10B981;
+  --telemetry-warning: #FBBF24;
+  --telemetry-critical: #EF4444;
+
+  /* Text Hierarchy */
+  --text-primary: #F4EFE6;
+  --text-secondary: #A1A9B8;
+  --text-muted: #5C6577;
+  --text-accent: #FFC247;
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(245, 158, 11, 0.16);
+  --border-medium: rgba(245, 158, 11, 0.34);
+  --border-bright: rgba(255, 194, 71, 0.78);
+  --border-steel: rgba(148, 163, 184, 0.14);
+
+  /* Typography */
+  --font-display: "Bahnschrift", "DIN Alternate", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  --font-ui: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", "Consolas", "Courier New", monospace;
+
+  /* Geometry & FX */
+  --chamfer-sm: 8px;
+  --chamfer-md: 14px;
+  --chamfer-lg: 20px;
+  --grid-color: rgba(245, 158, 11, 0.045);
+  --scanline-opacity: 0.16;
+  --shadow-hud: 0 12px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 194, 71, 0.08);
+  --transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Skin Mode Variant: OVERDRIVE (Alert Crimson-Amber) */
+[data-skin="overdrive"] {
+  --accent-primary: #FF5E36;
+  --accent-bright: #FF8E53;
+  --accent-deep: #991B1B;
+  --accent-dim: rgba(255, 94, 54, 0.15);
+  --accent-glow: rgba(255, 94, 54, 0.45);
+  --text-accent: #FF8E53;
+  --border-subtle: rgba(255, 94, 54, 0.18);
+  --border-medium: rgba(255, 94, 54, 0.38);
+  --border-bright: rgba(255, 142, 83, 0.82);
+  --grid-color: rgba(255, 94, 54, 0.05);
+}
+
+/* Skin Mode Variant: STEALTH (Low-Light Deep Titanium) */
+[data-skin="stealth"] {
+  --bg-void: #030406;
+  --bg-base: #06080B;
+  --bg-surface: #0A0D12;
+  --bg-elevated: #0F131B;
+  --accent-primary: #D98A2B;
+  --accent-bright: #EAB364;
+  --accent-dim: rgba(217, 138, 43, 0.1);
+  --accent-glow: rgba(217, 138, 43, 0.25);
+  --text-primary: #D6D3CD;
+  --text-secondary: #7D8594;
+  --border-subtle: rgba(217, 138, 43, 0.12);
+  --border-medium: rgba(217, 138, 43, 0.24);
+  --scanline-opacity: 0.07;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Scrollbar Skin */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-medium);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* HUD Panel Primitive */
+.hud-panel {
+  position: relative;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-hud);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  clip-path: polygon(
+    0 var(--chamfer-md),
+    var(--chamfer-md) 0,
+    100% 0,
+    100% calc(100% - var(--chamfer-md)),
+    calc(100% - var(--chamfer-md)) 100%,
+    0 100%
+  );
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.hud-panel:hover {
+  border-color: var(--border-medium);
+}
+
+.hud-panel::before,
+.hud-panel::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hud-panel::before {
+  top: 0;
+  right: 0;
+  border-top: 2px solid var(--accent-primary);
+  border-right: 2px solid var(--accent-primary);
+}
+
+.hud-panel::after {
+  bottom: 0;
+  left: 0;
+  border-bottom: 2px solid var(--accent-primary);
+  border-left: 2px solid var(--accent-primary);
+}
+
+.hud-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: linear-gradient(90deg, var(--accent-dim), transparent 65%);
+}
+
+.hud-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.hud-panel-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-accent);
+  letter-spacing: 0.08em;
+}
+
+/* HUD Buttons */
+.hud-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+  cursor: pointer;
+  clip-path: polygon(
+    0 var(--chamfer-sm),
+    var(--chamfer-sm) 0,
+    100% 0,
+    100% calc(100% - var(--chamfer-sm)),
+    calc(100% - var(--chamfer-sm)) 100%,
+    0 100%
+  );
+  transition: all var(--transition-fast);
+  user-select: none;
+}
+
+.hud-btn:hover {
+  border-color: var(--border-bright);
+  background: var(--accent-dim);
+  color: var(--accent-bright);
+  box-shadow: 0 0 18px var(--accent-dim);
+}
+
+.hud-btn:active {
+  transform: translateY(1px);
+}
+
+.hud-btn--primary {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-deep));
+  border-color: var(--accent-bright);
+  color: #090A0E;
+  font-weight: 700;
+}
+
+.hud-btn--primary:hover {
+  background: linear-gradient(135deg, var(--accent-bright), var(--accent-primary));
+  color: #050609;
+  box-shadow: 0 0 22px var(--accent-glow);
+}
+
+.hud-btn--ghost {
+  background: transparent;
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.hud-btn--danger {
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #FCA5A5;
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.hud-btn--danger:hover {
+  border-color: var(--telemetry-critical);
+  background: rgba(239, 68, 68, 0.22);
+  color: #FFFFFF;
+}
+
+/* Badges & Status Dots */
+.hud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--border-subtle);
+  background: var(--accent-dim);
+  color: var(--accent-bright);
+}
+
+.hud-badge--nominal {
+  border-color: rgba(16, 185, 129, 0.38);
+  background: rgba(16, 185, 129, 0.12);
+  color: #6EE7B7;
+}
+
+.hud-badge--cyan {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.1);
+  color: #7DD3FC;
+}
+
+.hud-badge--critical {
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.14);
+  color: #FCA5A5;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  box-shadow: 0 0 8px var(--accent-primary);
+  animation: hud-pulse 2s infinite ease-in-out;
+}
+
+.status-dot--nominal {
+  background: var(--telemetry-nominal);
+  box-shadow: 0 0 8px var(--telemetry-nominal);
+}
+
+@keyframes hud-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+
+/* Form Controls: Inputs, Sliders, Toggles */
+.hud-input {
+  width: 100%;
+  padding: 9px 12px;
+  background: rgba(5, 6, 9, 0.85);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.hud-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px var(--accent-dim);
+}
+
+.hud-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  outline: none;
+}
+
+.hud-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 18px;
+  background: var(--accent-bright);
+  border: 1px solid #050609;
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.hud-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+.hud-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.hud-switch-track {
+  position: relative;
+  width: 40px;
+  height: 20px;
+  background: var(--bg-void);
+  border: 1px solid var(--border-medium);
+  transition: all var(--transition-fast);
+}
+
+.hud-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  background: var(--text-muted);
+  transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.hud-switch input:checked + .hud-switch-track {
+  border-color: var(--accent-bright);
+  background: var(--accent-dim);
+}
+
+.hud-switch input:checked + .hud-switch-track::after {
+  transform: translateX(20px);
+  background: var(--accent-bright);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* Segmented Control */
+.hud-segmented {
+  display: inline-flex;
+  background: var(--bg-void);
+  border: 1px solid var(--border-subtle);
+  padding: 2px;
+  gap: 2px;
+}
+
+.hud-segmented button {
+  padding: 6px 12px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.hud-segmented button.is-active {
+  background: var(--accent-dim);
+  color: var(--accent-bright);
+  box-shadow: inset 0 -2px 0 var(--accent-primary);
+}

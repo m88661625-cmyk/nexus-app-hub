@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-skin="standard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HELIOS-IX // 星舰曜石琥珀粒子启动与 HUD 主题皮肤</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="stylesheet" href="css/theme-obsidian-amber.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-scanlines" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       PHASE 1: PARTICLE SCI-FI STARTUP OVERLAY
+       ===================================================================== -->
+  <section id="boot-overlay" class="boot-overlay" aria-label="系统启动动画">
+    <canvas id="boot-canvas"></canvas>
+
+    <div class="boot-frame">
+      <div class="boot-corner-box boot-meta">
+        <div>SYS_ID: <strong>HELIOS-IX // MK-IV</strong></div>
+        <div>THEME_SKIN: <strong id="boot-skin-name">OBSIDIAN &amp; AMBER</strong></div>
+        <div>RENDERER: <strong>CANVAS_2D // HIDPI</strong></div>
+      </div>
+
+      <div class="boot-corner-box boot-corner-box--right boot-meta">
+        <div class="boot-actions">
+          <button id="btn-boot-audio" class="hud-btn hud-btn--ghost" type="button">音效: 关</button>
+          <button id="btn-skip-boot" class="hud-btn" type="button">跳过动画 // SKIP</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="boot-center-readout">
+      <div id="boot-phase-label" class="boot-phase-label">INITIALIZING PARTICLE MATRIX...</div>
+      <div class="boot-progress-track">
+        <div id="boot-progress-fill" class="boot-progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="boot-frame boot-frame--bottom">
+      <div id="boot-log-stream" class="boot-log-stream" aria-live="polite"></div>
+      <div class="boot-meta" style="text-align: right;">
+        <div>PROGRESS: <strong id="boot-percent">0%</strong></div>
+        <div>POINTER INTERACTION: <strong>MAGNETIC FIELD READY</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PHASE 2: OBSIDIAN & AMBER HUD THEME WORKSPACE
+       ===================================================================== -->
+  <div id="hud-shell" class="hud-shell">
+    <header class="hud-topbar">
+      <div class="brand-lockup">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7"></polygon>
+            <circle cx="12" cy="12" r="3.5"></circle>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>HELIOS-IX // TACTICAL HUD</h1>
+          <p>OBSIDIAN &amp; AMBER THEME SKIN v1.0</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="hud-segmented" role="group" aria-label="皮肤变体切换">
+          <button type="button" class="is-active" data-skin-btn="standard">曜石琥珀</button>
+          <button type="button" data-skin-btn="overdrive">过载警戒</button>
+          <button type="button" data-skin-btn="stealth">静默暗夜</button>
+        </div>
+
+        <div id="mission-clock" class="telemetry-clock">00:00:00</div>
+
+        <button id="btn-scanlines" class="hud-btn hud-btn--ghost" type="button">扫描线: 开</button>
+        <button id="btn-audio" class="hud-btn hud-btn--ghost" type="button">音效: 关</button>
+        <button id="btn-replay-boot" class="hud-btn hud-btn--primary" type="button">重播启动动画</button>
+      </div>
+    </header>
+
+    <div class="hud-workspace">
+      <!-- Left Rail Navigation -->
+      <aside class="hud-rail">
+        <nav class="hud-panel nav-menu" aria-label="模块导航">
+          <button class="nav-item is-active" type="button" data-view="bridge">
+            <span>概览总控</span>
+            <small>BRIDGE</small>
+          </button>
+          <button class="nav-item" type="button" data-view="theme">
+            <span>主题皮肤规范</span>
+            <small>TOKENS</small>
+          </button>
+          <button class="nav-item" type="button" data-view="uikit">
+            <span>HUD 组件库</span>
+            <small>UI KIT</small>
+          </button>
+          <button class="nav-item" type="button" data-view="lab">
+            <span>粒子动画实验室</span>
+            <small>PARTICLE</small>
+          </button>
+        </nav>
+
+        <div class="hud-panel rail-specs">
+          <div class="rail-specs-row"><span>主题代号</span><strong>OBSIDIAN-AMBER</strong></div>
+          <div class="rail-specs-row"><span>当前模式</span><strong id="spec-skin-mode">STANDARD</strong></div>
+          <div class="rail-specs-row"><span>粒子预算</span><strong id="spec-particle-count">1100 PTS</strong></div>
+          <div class="rail-specs-row"><span>启动呼号</span><strong id="spec-callsign">HELIOS-IX</strong></div>
+          <div class="rail-specs-row"><span>链路状态</span><strong style="color: var(--telemetry-nominal);">NOMINAL</strong></div>
+        </div>
+      </aside>
+
+      <!-- Main Content Stage -->
+      <main class="hud-stage">
+        <!-- VIEW 1: BRIDGE OVERVIEW -->
+        <section id="view-bridge" class="view-section is-active">
+          <div class="kpi-grid">
+            <article class="hud-panel kpi-card">
+              <div class="kpi-label">反应堆输出 // CORE OUTPUT</div>
+              <div class="kpi-value" id="kpi-core">94.2<span>MW</span></div>
+              <span class="hud-badge hud-badge--nominal"><i class="status-dot status-dot--nominal"></i>STABLE</span>
+              <div class="kpi-bar"><i id="bar-core" style="width: 94%;"></i></div>
+            </article>
+
+            <article class="hud-panel kpi-card">
+              <div class="kpi-label">偏导护盾 // SHIELD INTEGRITY</div>
+              <div class="kpi-value" id="kpi-shield">98.7<span>%</span></div>
+              <span class="hud-badge"><i class="status-dot"></i>LOCKED</span>
+              <div class="kpi-bar"><i id="bar-shield" style="width: 98.7%;"></i></div>
+            </article>
+
+            <article class="hud-panel kpi-card">
+              <div class="kpi-label">核心热平衡 // THERMAL</div>
+              <div class="kpi-value" id="kpi-thermal">312<span>K</span></div>
+              <span class="hud-badge hud-badge--cyan">CRYO_SYNC</span>
+              <div class="kpi-bar"><i id="bar-thermal" style="width: 62%;"></i></div>
+            </article>
+
+            <article class="hud-panel kpi-card">
+              <div class="kpi-label">量子链路延迟 // LATENCY</div>
+              <div class="kpi-value" id="kpi-latency">4.1<span>ms</span></div>
+              <span class="hud-badge hud-badge--nominal">DIRECT_LINK</span>
+              <div class="kpi-bar"><i id="bar-latency" style="width: 88%;"></i></div>
+            </article>
+          </div>
+
+          <div class="bridge-grid">
+            <article class="hud-panel">
+              <div class="hud-panel-header">
+                <h2 class="hud-panel-title">3D 粒子核心投影 // ORBITAL CORE</h2>
+                <span class="hud-panel-code">DRAG TO ROTATE · CLICK TO PULSE</span>
+              </div>
+              <div class="reactor-stage">
+                <canvas id="reactor-canvas"></canvas>
+                <div class="reactor-overlay-info">
+                  <span>VECTOR_LATTICE: 260 NODES</span>
+                  <span>AXIS: AUTO-GYRO</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="hud-panel">
+              <div class="hud-panel-header">
+                <h2 class="hud-panel-title">战术终端日志 // EVENT FEED</h2>
+                <span class="hud-panel-code">LIVE TELEMETRY</span>
+              </div>
+              <div class="terminal-body">
+                <div id="terminal-feed" class="terminal-feed"></div>
+                <div class="terminal-actions">
+                  <button class="hud-btn" type="button" data-cmd="ping">PING 核心</button>
+                  <button class="hud-btn" type="button" data-cmd="pulse">激发脉冲</button>
+                  <button class="hud-btn hud-btn--danger" type="button" data-cmd="alert">模拟告警</button>
+                  <button class="hud-btn hud-btn--ghost" type="button" data-cmd="clear">清空</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 2: THEME SKIN TOKENS -->
+        <section id="view-theme" class="view-section">
+          <article class="hud-panel">
+            <div class="hud-panel-header">
+              <h2 class="hud-panel-title">曜石琥珀设计令牌 // COLOR &amp; SURFACE TOKENS</h2>
+              <div class="row-wrap">
+                <button id="btn-copy-css" class="hud-btn" type="button">复制 CSS 变量</button>
+                <button id="btn-download-tokens" class="hud-btn hud-btn--primary" type="button">导出 JSON 皮肤包</button>
+              </div>
+            </div>
+            <div id="swatch-grid" class="swatch-grid"></div>
+          </article>
+
+          <article class="hud-panel">
+            <div class="hud-panel-header">
+              <h2 class="hud-panel-title">视觉语法特征 // DESIGN MOTIFS</h2>
+              <span class="hud-panel-code">CHAMFER + HAIRLINE + TABULAR MONO</span>
+            </div>
+            <div class="uikit-section-body">
+              <div class="hud-alert">
+                <div>
+                  <strong>倒角装甲面板（Chamfered Armor）</strong>：使用 `clip-path` 切角搭配对角高亮描边与毛玻璃，避免廉价圆角，塑造精密航空仪表质感。
+                </div>
+                <span class="hud-badge">CORE MOTIF</span>
+              </div>
+              <div class="hud-alert">
+                <div>
+                  <strong>高对比暖琥珀主色（Amber Instrumentation）</strong>：主交互聚焦于 `#F59E0B` / `#FFC247` 琥珀钨丝光，辅以少量 `#38BDF8` 冷青数据点缀，在深曜石底色上长时间阅读不刺眼。
+                </div>
+                <span class="hud-badge hud-badge--cyan">CONTRAST</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 3: UI KIT SHOWCASE -->
+        <section id="view-uikit" class="view-section">
+          <div class="uikit-grid">
+            <article class="hud-panel">
+              <div class="hud-panel-header">
+                <h2 class="hud-panel-title">交互按钮与状态徽章 // ACTIONS</h2>
+                <span class="hud-panel-code">UI-01</span>
+              </div>
+              <div class="uikit-section-body">
+                <div class="row-wrap">
+                  <button class="hud-btn hud-btn--primary" type="button">主指令 EXECUTE</button>
+                  <button class="hud-btn" type="button">常规操作 CALIBRATE</button>
+                  <button class="hud-btn hud-btn--ghost" type="button">次级按钮 STANDBY</button>
+                  <button class="hud-btn hud-btn--danger" type="button">紧急制动 ABORT</button>
+                </div>
+                <div class="row-wrap">
+                  <span class="hud-badge hud-badge--nominal"><i class="status-dot status-dot--nominal"></i>系统正常 NOMINAL</span>
+                  <span class="hud-badge"><i class="status-dot"></i>能源充能 CHARGING</span>
+                  <span class="hud-badge hud-badge--cyan">遥测同步 SYNCED</span>
+                  <span class="hud-badge hud-badge--critical">护盾过载 ALERT</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="hud-panel">
+              <div class="hud-panel-header">
+                <h2 class="hud-panel-title">控制元件与输入 // CONTROLS</h2>
+                <span class="hud-panel-code">UI-02</span>
+              </div>
+              <div class="uikit-section-body">
+                <label class="hud-switch">
+                  <input id="demo-switch-1" type="checkbox" checked />
+                  <span class="hud-switch-track"></span>
+                  <span>启用量子纠缠辅助瞄准 (Auto-Targeting)</span>
+                </label>
+                <label class="hud-switch">
+                  <input id="demo-switch-2" type="checkbox" />
+                  <span class="hud-switch-track"></span>
+                  <span>低功耗隐身巡航模式 (Stealth Throttle)</span>
+                </label>
+                <div class="control-group">
+                  <div class="control-label">
+                    <span>偏导护盾功率分配</span>
+                    <strong id="demo-slider-val">72%</strong>
+                  </div>
+                  <input id="demo-slider" class="hud-slider" type="range" min="0" max="100" value="72" />
+                </div>
+                <input class="hud-input" type="text" value="SECTOR-07 // ORBITAL DOCK" aria-label="示例指令输入框" />
+              </div>
+            </article>
+
+            <article class="hud-panel" style="grid-column: 1 / -1;">
+              <div class="hud-panel-header">
+                <h2 class="hud-panel-title">系统通知横幅 // TELEMETRY ALERTS</h2>
+                <span class="hud-panel-code">UI-03</span>
+              </div>
+              <div class="uikit-section-body">
+                <div class="hud-alert">
+                  <span><strong>[INFO]</strong> 星舰主题皮肤渲染管线已挂载，所有仪表组件已同步至当前色彩变量。</span>
+                  <span class="hud-badge">VERIFIED</span>
+                </div>
+                <div class="hud-alert hud-alert--critical">
+                  <span><strong>[CRITICAL]</strong> 示例告警样式：检测到 4 号推进器散热阈值接近上限，请核查冷却回路。</span>
+                  <span class="hud-badge hud-badge--critical">WARNING</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 4: PARTICLE LAB -->
+        <section id="view-lab" class="view-section">
+          <div class="lab-grid">
+            <article class="hud-panel">
+              <div class="hud-panel-header">
+                <h2 class="hud-panel-title">启动动画粒子参数 // BOOT CHOREOGRAPHY</h2>
+                <span class="hud-panel-code">CUSTOMIZER</span>
+              </div>
+              <div class="uikit-section-body">
+                <div class="control-group">
+                  <div class="control-label">
+                    <span>粒子汇聚呼号 / 标题文字（建议英文或数字，最多 16 字符）</span>
+                  </div>
+                  <input id="input-callsign" class="hud-input" type="text" maxlength="16" value="HELIOS-IX" />
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label">
+                    <span>启动粒子数量</span>
+                    <strong id="val-particle-budget">1100</strong>
+                  </div>
+                  <input id="slider-particle-budget" class="hud-slider" type="range" min="450" max="1800" step="50" value="1100" />
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label">
+                    <span>涡流扰动强度</span>
+                    <strong id="val-turbulence">1.0x</strong>
+                  </div>
+                  <input id="slider-turbulence" class="hud-slider" type="range" min="0.4" max="2.0" step="0.1" value="1.0" />
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label">
+                    <span>动画总时长</span>
+                    <strong id="val-duration">4.1s</strong>
+                  </div>
+                  <input id="slider-duration" class="hud-slider" type="range" min="2500" max="6500" step="200" value="4100" />
+                </div>
+
+                <div class="row-wrap">
+                  <button id="btn-apply-replay" class="hud-btn hud-btn--primary" type="button">应用参数并重播启动动画</button>
+                  <button id="btn-reset-lab" class="hud-btn hud-btn--ghost" type="button">恢复默认</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="hud-panel">
+              <div class="hud-panel-header">
+                <h2 class="hud-panel-title">环境背景星尘 // AMBIENT FIELD</h2>
+                <span class="hud-panel-code">REALTIME</span>
+              </div>
+              <div class="uikit-section-body">
+                <div class="control-group">
+                  <div class="control-label">
+                    <span>背景星尘粒子密度</span>
+                    <strong id="val-ambient-density">95</strong>
+                  </div>
+                  <input id="slider-ambient-density" class="hud-slider" type="range" min="20" max="200" step="5" value="95" />
+                </div>
+
+                <div class="hud-alert">
+                  <div>
+                    <strong>交互提示</strong>：启动动画播放期间以及主界面背景中，移动鼠标光标即可触发<strong>磁力排斥 / 神经连线</strong>物理场；在「概览总控」中的 3D 粒子球上可拖拽旋转并点击激发能量脉冲。
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="hud-toast" class="hud-toast" role="status" aria-live="polite"></div>
+
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/particles.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "name": "Helios-IX Obsidian & Amber HUD",
+  "version": "1.0.0",
+  "description": "Starship tactical HUD theme skin with deep obsidian armor plates and glowing amber instrumentation.",
+  "variants": {
+    "standard": {
+      "bgVoid": "#050609",
+      "bgBase": "#080A0F",
+      "bgSurface": "#0D1017",
+      "bgElevated": "#131823",
+      "accentPrimary": "#F59E0B",
+      "accentBright": "#FFC247",
+      "accentDeep": "#B45309",
+      "telemetryCyan": "#38BDF8",
+      "telemetryNominal": "#10B981",
+      "telemetryCritical": "#EF4444",
+      "textPrimary": "#F4EFE6",
+      "textSecondary": "#A1A9B8",
+      "textMuted": "#5C6577"
+    },
+    "overdrive": {
+      "accentPrimary": "#FF5E36",
+      "accentBright": "#FF8E53",
+      "accentDeep": "#991B1B"
+    },
+    "stealth": {
+      "bgVoid": "#030406",
+      "accentPrimary": "#D98A2B",
+      "accentBright": "#EAB364",
+      "textPrimary": "#D6D3CD"
+    }
+  },
+  "typography": {
+    "display": "Bahnschrift, DIN Alternate, Segoe UI, sans-serif",
+    "ui": "Segoe UI, PingFang SC, Microsoft YaHei UI, sans-serif",
+    "mono": "Cascadia Code, JetBrains Mono, Consolas, monospace"
+  },
+  "geometry": {
+    "chamferSm": "8px",
+    "chamferMd": "14px",
+    "chamferLg": "20px"
+  }
+}
